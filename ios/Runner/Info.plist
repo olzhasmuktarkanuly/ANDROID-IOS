@@ -45,5 +45,11 @@
 	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+	<key>NSCameraUsageDescription</key>
+	<string>Narxoz Photo Journal needs the camera to capture photos for your diary.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Narxoz Photo Journal needs access to your photo library to pick existing pictures.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Narxoz Photo Journal uses your location to geotag diary entries.</string>
 </dict>
 </plist>

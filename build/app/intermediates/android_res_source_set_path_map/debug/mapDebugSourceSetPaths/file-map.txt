@@ -1,0 +1,7 @@
+com.example.a11y_assessments.app-debug-0 C:\Users\mukta\Desktop\development\flutter\a11y_assessments\android\app\src\debug\res
+com.example.a11y_assessments.app-main-1 C:\Users\mukta\Desktop\development\flutter\a11y_assessments\android\app\src\main\res
+com.example.a11y_assessments.app-pngs-2 C:\Users\mukta\Desktop\development\flutter\a11y_assessments\build\app\generated\res\pngs\debug
+com.example.a11y_assessments.app-updated_navigation_xml-3 C:\Users\mukta\Desktop\development\flutter\a11y_assessments\build\app\generated\updated_navigation_xml\debug
+com.example.a11y_assessments.app-packageDebugResources-4 C:\Users\mukta\Desktop\development\flutter\a11y_assessments\build\app\intermediates\incremental\debug\packageDebugResources\merged.dir
+com.example.a11y_assessments.app-packageDebugResources-5 C:\Users\mukta\Desktop\development\flutter\a11y_assessments\build\app\intermediates\incremental\debug\packageDebugResources\stripped.dir
+com.example.a11y_assessments.app-debug-6 C:\Users\mukta\Desktop\development\flutter\a11y_assessments\build\app\intermediates\merged_res\debug\mergeDebugResources
