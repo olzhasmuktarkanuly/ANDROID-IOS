@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'diary_screen.dart';
 import 'explore_screen.dart';
 import 'favorites_screen.dart';
 import 'feed_screen.dart';
@@ -18,6 +19,7 @@ class _RootScreenState extends State<RootScreen> {
     FeedScreen(),
     ExploreScreen(),
     FavoritesScreen(),
+    DiaryScreen(),
     ProfileScreen(),
   ];
 
@@ -43,6 +45,11 @@ class _RootScreenState extends State<RootScreen> {
             icon: Icon(Icons.favorite_border),
             selectedIcon: Icon(Icons.favorite),
             label: 'Favorites',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.photo_camera_outlined),
+            selectedIcon: Icon(Icons.photo_camera),
+            label: 'Diary',
           ),
           NavigationDestination(
             icon: Icon(Icons.person_outline),
