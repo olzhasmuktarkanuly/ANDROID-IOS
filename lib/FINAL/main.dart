@@ -1,12 +1,14 @@
 import 'dart:ui' show PointerDeviceKind;
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../LW11/services/storage_service.dart';
+import '../blocs/auth/auth_cubit.dart';
+import '../blocs/cart/cart_bloc.dart';
 import '../models/product.dart';
-import '../providers/cart_provider.dart';
 import '../providers/theme_provider.dart';
-import 'screens/root_screen.dart';
+import '../services/storage_service.dart';
+import 'screens/login_screen.dart';
 import 'theme/app_theme.dart';
 
 Future<void> main() async {
@@ -25,10 +27,15 @@ Future<void> main() async {
     MultiProvider(
       providers: [
         Provider<StorageService>.value(value: storage),
-        ChangeNotifierProvider(create: (_) => CartProvider(storage)),
         ChangeNotifierProvider(create: (_) => ThemeProvider(storage)),
       ],
-      child: const LuxeParfumsApp(),
+      child: MultiBlocProvider(
+        providers: [
+          BlocProvider<AuthCubit>(create: (_) => AuthCubit()),
+          BlocProvider<CartBloc>(create: (_) => CartBloc(storage)),
+        ],
+        child: const LuxeParfumsApp(),
+      ),
     ),
   );
 }
@@ -57,7 +64,7 @@ class LuxeParfumsApp extends StatelessWidget {
       darkTheme: AppTheme.dark,
       themeMode: isDark ? ThemeMode.dark : ThemeMode.light,
       scrollBehavior: AppScrollBehavior(),
-      home: const RootScreen(),
+      home: const LoginScreen(),
     );
   }
 }

@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../blocs/cart/cart_bloc.dart';
+import '../../blocs/cart/cart_event.dart';
 import '../../models/product.dart';
-import '../../providers/cart_provider.dart';
 import '../theme/app_theme.dart';
 
 class AddToCartButton extends StatelessWidget {
@@ -13,7 +14,7 @@ class AddToCartButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final inCart =
-        context.select<CartProvider, bool>((cart) => cart.contains(product.id));
+        context.select((CartBloc bloc) => bloc.state.contains(product.id));
 
     return Tooltip(
       message: inCart ? 'Remove from cart' : 'Add to cart',
@@ -22,7 +23,9 @@ class AddToCartButton extends StatelessWidget {
         shape: CircleBorder(),
         child: InkWell(
           customBorder: CircleBorder(),
-          onTap: () => context.read<CartProvider>().toggle(product),
+          onTap: () => context.read<CartBloc>().add(
+            inCart ? RemoveProductEvent(product.id) : AddProductEvent(product),
+          ),
           child: SizedBox(
             width: size,
             height: size,

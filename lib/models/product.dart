@@ -1,6 +1,7 @@
+import 'package:equatable/equatable.dart';
 import 'package:flutter/material.dart';
 
-class Product {
+class Product extends Equatable {
   final String id;
   final String title;
   final double price;
@@ -53,6 +54,19 @@ class Product {
         'rating': {'rate': rating, 'count': reviewCount},
         'isNew': isNew,
       };
+
+  @override
+  List<Object?> get props => [
+        id,
+        title,
+        price,
+        description,
+        category,
+        imageUrl,
+        rating,
+        reviewCount,
+        isNew,
+      ];
 
   String get priceLabel => '\$${price.toStringAsFixed(2)}';
 

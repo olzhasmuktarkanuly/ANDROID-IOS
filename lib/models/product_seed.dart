@@ -1,7 +1,5 @@
 import 'product.dart';
 
-/// Начальные данные каталога (seed data). Используются при старте
-/// и по кнопке "Reset Catalog".
 List<Product> buildSeedProducts() => [
       Product(
         id: 'seed_1',

@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:provider/provider.dart';
-import '../../LW11/screens/vault_screen.dart';
+import '../../blocs/auth/auth_cubit.dart';
+import '../../blocs/auth/auth_state.dart';
 import '../../providers/theme_provider.dart';
 import '../theme/app_theme.dart';
+import 'login_screen.dart';
+import 'vault_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -19,6 +23,16 @@ class ProfileScreen extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+
+  /// Выход: состояние Cubit -> AuthInitial, возврат на экран входа.
+  void _logout(BuildContext context) {
+    context.read<AuthCubit>().logout();
+    Navigator.pushAndRemoveUntil(
+      context,
+      MaterialPageRoute(builder: (_) => const LoginScreen()),
+      (route) => false,
     );
   }
 
@@ -46,18 +60,26 @@ class ProfileScreen extends StatelessWidget {
               child: const Icon(Icons.person, size: 52, color: Colors.white),
             ),
             const SizedBox(height: 16),
-            const Text(
-              'Muktarkanuly Olzhas',
-              style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
-            ),
-            const SizedBox(height: 6),
-            const Text(
-              'olzhas@student.edu.kz',
-              style: TextStyle(color: AppColors.muted, fontSize: 15),
-            ),
-            const Text(
-              '+7 (707) 000-00-00',
-              style: TextStyle(color: AppColors.muted, fontSize: 15),
+            BlocBuilder<AuthCubit, AuthState>(
+              builder: (context, auth) {
+                final name = auth is AuthSuccess ? auth.username : 'Guest';
+                final email = auth is AuthSuccess ? auth.email : 'Not signed in';
+                return Column(
+                  children: [
+                    Text(
+                      name,
+                      style: const TextStyle(
+                          fontSize: 22, fontWeight: FontWeight.w700),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      email,
+                      style: const TextStyle(
+                          color: AppColors.muted, fontSize: 15),
+                    ),
+                  ],
+                );
+              },
             ),
             const SizedBox(height: 28),
             _section(context, [
@@ -82,7 +104,8 @@ class ProfileScreen extends StatelessWidget {
               _option(context, Icons.help_outline, 'Help & Support'),
             ]),
             _section(context, [
-              _option(context, Icons.logout, 'Log Out', color: AppColors.danger),
+              _option(context, Icons.logout, 'Log Out',
+                  color: AppColors.danger, onTap: () => _logout(context)),
             ]),
             const SizedBox(height: 16),
           ],

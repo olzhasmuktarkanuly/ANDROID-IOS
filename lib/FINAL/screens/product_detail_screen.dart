@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../models/product.dart';
-import '../../providers/cart_provider.dart';
+import '../../blocs/cart/cart_bloc.dart';
+import '../../blocs/cart/cart_event.dart';
 import '../theme/app_theme.dart';
 import '../widgets/cart_badge_button.dart';
 import '../widgets/category_tag.dart';
@@ -166,8 +167,9 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
               Expanded(
                 child: inCart
                     ? OutlinedButton.icon(
-                        onPressed: () =>
-                            context.read<CartProvider>().toggle(product),
+                        onPressed: () => context
+                            .read<CartBloc>()
+                            .add(RemoveProductEvent(product.id)),
                         icon: Icon(Icons.check_rounded),
                         label: Text('In Cart · Remove'),
                         style: OutlinedButton.styleFrom(
@@ -181,7 +183,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                       )
                     : FilledButton.icon(
                         onPressed: () =>
-                            context.read<CartProvider>().toggle(product),
+                            context.read<CartBloc>().add(AddProductEvent(product)),
                         icon: Icon(Icons.add_shopping_cart_rounded),
                         label: Text('Add to Cart'),
                         style: FilledButton.styleFrom(
@@ -203,7 +205,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
   Widget build(BuildContext context) {
     final product = widget.product;
     final inCart =
-        context.select<CartProvider, bool>((cart) => cart.contains(product.id));
+        context.select((CartBloc bloc) => bloc.state.contains(product.id));
 
     return Scaffold(
       appBar: AppBar(

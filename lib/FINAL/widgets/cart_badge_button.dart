@@ -1,28 +1,30 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-import '../../providers/cart_provider.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../blocs/cart/cart_bloc.dart';
+import '../../blocs/cart/cart_state.dart';
 import '../screens/cart_screen.dart';
-import '../theme/app_theme.dart';
 
+/// Иконка корзины с живым бейджем. BlocBuilder перерисовывает только её
+/// при каждом новом CartState, на любом экране приложения.
 class CartBadgeButton extends StatelessWidget {
   const CartBadgeButton({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Consumer<CartProvider>(
-      builder: (context, cart, child) {
+    return BlocBuilder<CartBloc, CartState>(
+      builder: (context, state) {
         return IconButton(
           tooltip: 'Open cart',
           onPressed: () => Navigator.push(
             context,
-            MaterialPageRoute(builder: (_) => CartScreen()),
+            MaterialPageRoute(builder: (_) => const CartScreen()),
           ),
           icon: Badge(
-            label: Text('${cart.itemCount}'),
-            isLabelVisible: cart.itemCount > 0,
+            label: Text('${state.count}'),
+            isLabelVisible: state.count > 0,
             backgroundColor: Theme.of(context).colorScheme.primary,
             textColor: Theme.of(context).colorScheme.onPrimary,
-            child: Icon(Icons.shopping_bag_outlined, size: 26),
+            child: const Icon(Icons.shopping_bag_outlined, size: 26),
           ),
         );
       },

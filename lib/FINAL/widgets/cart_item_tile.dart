@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../blocs/cart/cart_bloc.dart';
+import '../../blocs/cart/cart_event.dart';
 import '../../models/product.dart';
-import '../../providers/cart_provider.dart';
 import '../theme/app_theme.dart';
 
 class CartItemTile extends StatelessWidget {
@@ -67,7 +68,8 @@ class CartItemTile extends StatelessWidget {
           ),
           IconButton(
             tooltip: 'Remove from cart',
-            onPressed: () => context.read<CartProvider>().remove(product.id),
+            onPressed: () =>
+                context.read<CartBloc>().add(RemoveProductEvent(product.id)),
             icon: Icon(Icons.delete_outline_rounded,
                 color: AppColors.danger),
           ),

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-import '../../providers/cart_provider.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../blocs/cart/cart_bloc.dart';
+import '../../blocs/cart/cart_event.dart';
+import '../../blocs/cart/cart_state.dart';
 import '../theme/app_theme.dart';
 import '../widgets/cart_item_tile.dart';
 import '../widgets/empty_state.dart';
@@ -10,39 +12,42 @@ class CartScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cart = context.watch<CartProvider>();
-    final items = cart.items;
-
     return Scaffold(
-      appBar: AppBar(title: Text('My Cart')),
-      body: items.isEmpty
-          ? EmptyState(
+      appBar: AppBar(title: const Text('My Cart')),
+      body: BlocBuilder<CartBloc, CartState>(
+        builder: (context, cart) {
+          if (cart.items.isEmpty) {
+            return EmptyState(
               icon: Icons.shopping_bag_outlined,
               title: 'Your cart is empty',
               message: 'Add some fragrances from the catalog.',
               buttonLabel: 'Back to Catalog',
               buttonIcon: Icons.arrow_back_rounded,
               onPressed: () => Navigator.pop(context),
-            )
-          : Column(
-              children: [
-                Expanded(
-                  child: ListView.separated(
-                    padding: EdgeInsets.fromLTRB(16, 8, 16, 16),
-                    itemCount: items.length,
-                    separatorBuilder: (context, index) =>
-                        SizedBox(height: 10),
-                    itemBuilder: (context, index) =>
-                        CartItemTile(product: items[index]),
-                  ),
+            );
+          }
+          return Column(
+            children: [
+              Expanded(
+                child: ListView.separated(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+                  itemCount: cart.items.length,
+                  separatorBuilder: (context, index) =>
+                      const SizedBox(height: 10),
+                  itemBuilder: (context, index) =>
+                      CartItemTile(product: cart.items[index]),
                 ),
-                _SummaryBar(
-                  itemCount: cart.itemCount,
-                  total: cart.totalPrice,
-                  onClear: () => context.read<CartProvider>().clear(),
-                ),
-              ],
-            ),
+              ),
+              _SummaryBar(
+                itemCount: cart.count,
+                total: cart.totalPrice,
+                onClear: () =>
+                    context.read<CartBloc>().add(const ClearCartEvent()),
+              ),
+            ],
+          );
+        },
+      ),
     );
   }
 }
